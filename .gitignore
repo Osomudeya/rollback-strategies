@@ -1,0 +1,9 @@
+# The article and its pictures are not part of the code
+article.md
+images/
+
+# Files the labs create
+*.log
+
+# macOS
+.DS_Store

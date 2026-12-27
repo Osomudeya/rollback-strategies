@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: todo-config
+  labels:
+    app: todo
+data:
+  SUCCESS_MESSAGE: "Task completed"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo
+  labels:
+    app: todo
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: todo
+      track: main
+  template:
+    metadata:
+      labels:
+        app: todo
+        track: main
+    spec:
+      containers:
+        - name: todo
+          image: rollback-demo:v2
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: todo-config
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: todo
+  labels:
+    app: todo
+spec:
+  type: NodePort
+  selector:
+    app: todo
+  ports:
+    - port: 8080
+      nodePort: 30080

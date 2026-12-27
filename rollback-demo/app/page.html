@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>To-do {{ version }}</title>
+<style>
+ body{font-family:system-ui,sans-serif;max-width:560px;margin:48px auto;padding:0 20px;color:#1c2430}
+ .bar{color:#fff;background:{{ color }};padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center}
+ .bar b{font-size:28px} li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #dde2e8}
+ ul{list-style:none;padding:0} .done{text-decoration:line-through;color:#66707c}
+ button{font-size:16px;padding:8px 14px;cursor:pointer} input{font-size:16px;padding:8px;width:60%}
+ .ok{background:#e2f5e8;padding:12px;border-radius:8px} .bad{background:#fde4e4;padding:18px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="bar"><b>{{ version }}</b><span>pod: {{ pod }}</span></div>
+{% if error %}
+<div class="bad" style="margin-top:20px"><h1>Error 500</h1><p>Something went wrong.</p><a href="/">Back to the list</a></div>
+{% else %}
+<h1>To-do list</h1>
+{% if message %}<p class="ok">{{ message }}</p>{% endif %}
+<ul>{% for task in tasks %}
+<li><span class="{{ 'done' if task.done }}">{{ task.title }}</span>
+<form method="post" action="/complete/{{ loop.index0 }}"><button>{{ button }}</button></form></li>{% endfor %}
+</ul>
+<form method="post" action="/add"><input name="title" placeholder="New task" required> <button>Add</button></form>
+{% endif %}
+</body>
+</html>
