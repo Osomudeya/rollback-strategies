@@ -5,4 +5,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY page.html templates/page.html
 ARG VERSION
 COPY ${VERSION}.py app.py
-CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "2", "app:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "2", "--threads", "4", "app:app"]
