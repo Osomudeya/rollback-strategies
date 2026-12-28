@@ -30,7 +30,7 @@ Copy this page for each release. Fill in part 1 before you release.
 1. See: what fails for the user, on which version and pod?
 2. Read: what do the logs say?
 3. Compare: what did the app expect, what is really there, and what did the release change?
-4. Explain: it fails because the app expects ___, but it finds ___, since the release changed ___.
+4. Explain: the app needed ___, but it found ___, because the release changed ___.
 
 Fix the cause you wrote in step 4, not only the error.
 

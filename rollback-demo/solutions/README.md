@@ -9,7 +9,7 @@
 - See: a task loses its text after v4 saves it, and Complete fails on that task.
 - Read: `kubectl logs -l app=todo --tail=50 | grep -B 3 "Error:"` shows `KeyError: 'title'`.
 - Compare: `kubectl exec deployment/redis -- redis-cli LRANGE tasks 0 -1` shows tasks with `name`, and `diff app/v3.py app/v4.py` shows the line that changed it.
-- Explain: it fails because the app expects `title`, but it finds `name`, since v4 changed how tasks are saved.
+- Explain: the app needed `title`, but it found `name`, because v4 changed how tasks are saved.
 
 **Why the rollback is not enough:** v3 also reads `title`. The tasks that v4 saved are still in Redis with the wrong key, so they stay blank after `kubectl rollout undo`.
 
