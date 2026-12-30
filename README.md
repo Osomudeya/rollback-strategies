@@ -7,10 +7,11 @@ A small to-do app for practicing Kubernetes rollbacks on your own computer. Each
 | Lab 1 | Rolling update | The old settings don't come back |
 | Lab 2 | Blue-green | The old version can't read the new data |
 | Lab 3 | Canary | Kubernetes doesn't notice the errors |
+| Lab 4 | Blue-green and canary with Argo CD | A rollback with `kubectl` doesn't last |
 
 ## Get started
 
-You need Git, kubectl, [kind](https://kind.sigs.k8s.io/) and [Docker](https://docs.docker.com/get-docker/), which must be running. On Windows, use WSL.
+You need Git, kubectl, [kind](https://kind.sigs.k8s.io/) and [Docker](https://docs.docker.com/get-docker/), which must be running. Lab 4 also needs a free GitHub account, because you'll use your own fork of this project. On Windows, use WSL.
 
 ```bash
 git clone https://github.com/Osomudeya/rollback-strategies.git
