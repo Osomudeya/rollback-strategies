@@ -8,7 +8,7 @@ spec:
   type: NodePort
   selector:
     app: todo
-    track: green
+    track: blue
   ports:
     - port: 8080
       nodePort: 30080
